@@ -61,15 +61,11 @@ echo
 echo "Registering DKMS module..."
 sudo dkms add -m "$PACKAGE" -v "$VERSION"
 
-# Build for currently running kernel
+# Build and install for all installed kernels
 echo
-echo "Building for kernel $KERNEL..."
-sudo dkms build -m "$PACKAGE" -v "$VERSION" -k "$KERNEL"
+echo "Building and installing for all installed kernels..."
 
-# Install
-echo
-echo "Installing modules..."
-sudo dkms install -m "$PACKAGE" -v "$VERSION" -k "$KERNEL"
+sudo dkms autoinstall -m "$PACKAGE" -v "$VERSION"
 
 # Show status
 echo
